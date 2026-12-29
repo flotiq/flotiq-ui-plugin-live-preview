@@ -28,6 +28,8 @@ export const createSecondaryColumn = (rerender, baseLink, onIframeClose) => {
                   plugin-live-preview__status-button--blue 
                   plugin-live-preview__refresh"
             type="button"
+            title="${i18n.t("RefreshPreview")}"
+            aria-label="${i18n.t("RefreshPreview")}"
           >
             ${refreshIcon}
           </button>
@@ -38,6 +40,9 @@ export const createSecondaryColumn = (rerender, baseLink, onIframeClose) => {
             class="plugin-live-preview__status-button plugin-live-preview__size-button"
             data-size="mobile"
             type="button"
+            title="${i18n.t("MobileView")}"
+            aria-label="${i18n.t("MobileView")}"
+            aria-pressed="false"
           >
             ${mobileIcon}
           </button>
@@ -47,6 +52,9 @@ export const createSecondaryColumn = (rerender, baseLink, onIframeClose) => {
                   plugin-live-preview__size-button"
             data-size="desktop"
             type="button"
+            title="${i18n.t("DesktopView")}"
+            aria-label="${i18n.t("DesktopView")}"
+            aria-pressed="true"
           >
             ${desktopIcon}
           </button>
@@ -54,16 +62,27 @@ export const createSecondaryColumn = (rerender, baseLink, onIframeClose) => {
             class="plugin-live-preview__status-button plugin-live-preview__size-button"
             data-size="full-size"
             type="button"
+            title="${i18n.t("FullScreenView")}"
+            aria-label="${i18n.t("FullScreenView")}"
+            aria-pressed="false"
           >
             ${fullSizeIcon}
           </button>
         </div>
 
         <div class="plugin-live-preview__status-bar__wrapper plugin-live-preview__status-bar__wrapper--end">
-          <a class="plugin-live-preview__status-button plugin-live-preview__open-tab">${previewIcon}</a>
+          <a
+            class="plugin-live-preview__status-button plugin-live-preview__open-tab"
+            title="${i18n.t("OpenInNewTab")}"
+            aria-label="${i18n.t("OpenInNewTab")}"
+          >
+            ${previewIcon}
+          </a>
           <button 
             class="plugin-live-preview__status-button plugin-live-preview__close"
             type="button"
+            title="${i18n.t("ClosePreview")}"
+            aria-label="${i18n.t("ClosePreview")}"
           >
             ${closeIcon}
           </button>
@@ -120,11 +139,13 @@ export const createSecondaryColumn = (rerender, baseLink, onIframeClose) => {
       const selected = panelElement.querySelectorAll(
         ".plugin-live-preview__size-button.plugin-live-preview__status-button--blue",
       );
-      selected.forEach((selected) =>
-        selected.classList.remove("plugin-live-preview__status-button--blue"),
-      );
+      selected.forEach((selected) => {
+        selected.classList.remove("plugin-live-preview__status-button--blue");
+        selected.setAttribute("aria-pressed", "false");
+      });
 
       button.classList.add("plugin-live-preview__status-button--blue");
+      button.setAttribute("aria-pressed", "true");
 
       const size = button.attributes["data-size"].value;
       panelElement.setAttribute("data-size", size);
