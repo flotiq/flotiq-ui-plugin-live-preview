@@ -218,10 +218,28 @@
   display: flex;
   margin-right: 8px;
   color: #141046;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 150ms ease-in-out;
+}
+
+.plugin-live-preview__status-button:hover,
+.plugin-live-preview__status-button:focus-visible {
+  background-color: #f4f7fe;
+}
+
+.plugin-live-preview__status-button:focus-visible {
+  outline: 2px solid #1c70e8;
+  outline-offset: 1px;
 }
 
 .mode-dark .plugin-live-preview__status-button {
   color: #dae3f2;
+}
+
+.mode-dark .plugin-live-preview__status-button:hover,
+.mode-dark .plugin-live-preview__status-button:focus-visible {
+  background-color: #1e293b;
 }
 
 .plugin-live-preview__status-button--blue {
